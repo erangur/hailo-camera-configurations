@@ -1,0 +1,8 @@
+application_settings.json:application_settings_schema.json
+encoder_*.json:encoder_schema.json
+masking_*.json:masking_schema.json
+osd_*.json:osd_schema.json
+sensor_config.json:sensor_configuration_schema.json
+stabilizer_settings.json:stabilizer_schema.json
+iq_settings.json:iq_settings_schema.json
+*_profile.json:profile_schema.json

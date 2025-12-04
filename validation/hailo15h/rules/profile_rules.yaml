@@ -1,0 +1,13 @@
+version: ">=1.0.0"  # Component/profile version these rules apply to
+
+rules:              # List of validation rules
+- id: stream_number_matching
+  checks:
+    - field: encoded_output_streams
+      length:
+        lte_field:
+          from_external:
+            file_path_field: application_settings
+            json_path: $.application_input_streams.resolutions
+          apply_fn: length 
+  message: "The encoded output streams array needs to be less than or equal to the application input streams resolution array"

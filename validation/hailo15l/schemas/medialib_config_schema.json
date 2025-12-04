@@ -1,0 +1,66 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Media Library schema for version configuration",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string"
+        },
+        "metadata": {
+            "type": "object",
+            "properties": {
+                "architecture": {
+                    "type": "string",
+                    "enum": [
+                        "hailo15h",
+                        "hailo15l"
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "content_hash": {
+                    "type": "string"
+                },
+                "generation_timestamp": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "architecture",
+                "description",
+                "content_hash",
+                "generation_timestamp"
+            ]
+        },
+        "default_profile": {
+            "type": "string"
+        },
+        "profiles": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "config_file": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "config_file"
+                ]
+            }
+        }
+    },
+    "required": [
+        "version",
+        "metadata",
+        "default_profile",
+        "profiles"
+    ],
+    "additionalProperties": true,
+    "$id": "medialib_config_schema"
+}

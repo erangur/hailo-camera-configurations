@@ -1,0 +1,2545 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Media Library schema for version configuration",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string"
+        },
+        "metadata": {
+            "type": "object",
+            "properties": {
+                "architecture": {
+                    "type": "string",
+                    "enum": [
+                        "hailo15h",
+                        "hailo15l"
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "content_hash": {
+                    "type": "string"
+                },
+                "generation_timestamp": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "architecture",
+                "description",
+                "content_hash",
+                "generation_timestamp"
+            ]
+        },
+        "grayscale": {
+            "type": "boolean",
+            "description": "Enable or disable grayscale conversion"
+        },
+        "denoise": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "bayer": {
+                    "type": "boolean"
+                },
+                "sensor": {
+                    "type": "string"
+                },
+                "method": {
+                    "type": "string"
+                },
+                "loopback-count": {
+                    "type": "number"
+                },
+                "network": {
+                    "type": "object",
+                    "properties": {
+                        "network_path": {
+                            "type": "string"
+                        },
+                        "y_channel": {
+                            "type": "string"
+                        },
+                        "uv_channel": {
+                            "type": "string"
+                        },
+                        "feedback_y_channel": {
+                            "type": "string"
+                        },
+                        "feedback_uv_channel": {
+                            "type": "string"
+                        },
+                        "output_y_channel": {
+                            "type": "string"
+                        },
+                        "output_uv_channel": {
+                            "type": "string"
+                        },
+                        "bayer_channel": {
+                            "type": "string"
+                        },
+                        "feedback_bayer_channel": {
+                            "type": "string"
+                        },
+                        "dgain_channel": {
+                            "type": "string"
+                        },
+                        "bls_channel": {
+                            "type": "string"
+                        },
+                        "output_bayer_channel": {
+                            "type": "string"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "enabled",
+                "sensor",
+                "method",
+                "loopback-count",
+                "network"
+            ],
+            "if": {
+                "properties": {
+                    "bayer": {
+                        "const": true
+                    }
+                },
+                "required": [
+                    "bayer"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "network": {
+                        "if": {
+                            "anyOf": [
+                                {
+                                    "required": [
+                                        "dgain_channel"
+                                    ]
+                                },
+                                {
+                                    "required": [
+                                        "bls_channel"
+                                    ]
+                                }
+                            ]
+                        },
+                        "then": {
+                            "required": [
+                                "dgain_channel",
+                                "bls_channel"
+                            ]
+                        },
+                        "required": [
+                            "network_path",
+                            "bayer_channel",
+                            "feedback_bayer_channel",
+                            "output_bayer_channel"
+                        ]
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "network": {
+                        "required": [
+                            "network_path",
+                            "y_channel",
+                            "uv_channel",
+                            "feedback_y_channel",
+                            "feedback_uv_channel",
+                            "output_y_channel",
+                            "output_uv_channel"
+                        ]
+                    }
+                }
+            }
+        },
+        "hdr": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "dol": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 3
+                },
+                "lsRatio": {
+                    "type": "number"
+                },
+                "vsRatio": {
+                    "type": "number"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "enabled",
+                "dol"
+            ]
+        },
+        "dewarp": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "color_interpolation": {
+                    "type": "string"
+                },
+                "sensor_calib_path": {
+                    "type": "string"
+                },
+                "camera_type": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false,
+            "required": [
+                "enabled",
+                "color_interpolation",
+                "sensor_calib_path",
+                "camera_type"
+            ]
+        },
+        "automatic_algorithms": {
+            "type": "object",
+            "properties": {
+                "AdaptiveAe": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable adaptive Auto exposure. Cannot be modified in runtime."
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "motionThreshold": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "motion threshold"
+                        },
+                        "roiWeight": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Roi weight"
+                        },
+                        "wdrContrast.min": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255,
+                            "description": "minimal WDR contrast level"
+                        },
+                        "wdrContrast.max": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255,
+                            "description": "Maximal WDR contrast level"
+                        },
+                        "motionFilter": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Motion filter"
+                        },
+                        "targetFilter": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Target filter"
+                        },
+                        "minAbsLockDiff": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 255.0,
+                            "description": "Locking threshold for AE. Minimal abs diff between current and previous exposure result."
+                        },
+                        "metaDataEnable": {
+                            "type": "boolean",
+                            "description": "Enable meta data"
+                        },
+                        "maxSensorAgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 65535,
+                            "description": "Maximal sensor analogue gain (scalar) . Actual limit depends on sensor"
+                        },
+                        "maxSensorDgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 65535,
+                            "description": "Maximal sensor digital gain (scalar) . Actual limit depends on sensor"
+                        },
+                        "maxIspDgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 256,
+                            "description": "Maximal ISP digital gain (scalar) "
+                        },
+                        "hcg": {
+                            "type": "boolean",
+                            "description": "Dual Conversion Gain: set true for HCG (High Conversion Gain)  mode, false for LCG (Low Conversion Gain)  mode"
+                        },
+                        "flickerPeriod": {
+                            "type": "number",
+                            "enum": [
+                                0.0,
+                                0.01,
+                                0.005
+                            ],
+                            "description": "Andi Banding period"
+                        },
+                        "antiFlickerAfps": {},
+                        "priority": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Shutter range [Tmin, Tmax] in microseconds"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Gain range [Gmin, Gmax] as scalar multiplier"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Iris range [Imin, Imax] as fnum values"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Priority order array like ['shutter', 'gain', 'iris']"
+                                    }
+                                ],
+                                "minItems": 4,
+                                "maxItems": 4
+                            },
+                            "description": "Priority routing table for auto exposure"
+                        },
+                        "priorityHdr": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Shutter range [Tmin, Tmax] in microseconds"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Gain range [Gmin, Gmax] as scalar multiplier"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Iris range [Imin, Imax] as fnum values"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Priority order array like ['shutter', 'gain', 'iris']"
+                                    }
+                                ],
+                                "minItems": 4,
+                                "maxItems": 4
+                            },
+                            "description": "Priority routing table for auto exposure in HDR mode. The exposure values represent the short exposure"
+                        },
+                        "delay": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Auto-Exposure delay in #frames after changing shutter, gain, iris, respectively"
+                        },
+                        "lowlight": {
+                            "type": "object",
+                            "properties": {
+                                "linear_gain": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                    },
+                                    "description": "Gain levels for linear repress table"
+                                },
+                                "linear_repress": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0.0,
+                                        "maximum": 1.0
+                                    },
+                                    "description": "Linear repress table"
+                                },
+                                "hdr_repress": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0.0,
+                                        "maximum": 1.0
+                                    },
+                                    "description": "hdr repress table"
+                                },
+                                "hdr_gain": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                    },
+                                    "description": "Gain levels for hdr repress table"
+                                }
+                            },
+                            "required": [
+                                "hdr_gain",
+                                "hdr_repress",
+                                "linear_gain",
+                                "linear_repress"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "delay",
+                        "enable",
+                        "flickerPeriod",
+                        "hcg",
+                        "maxIspDgain",
+                        "maxSensorAgain",
+                        "maxSensorDgain",
+                        "metaDataEnable",
+                        "minAbsLockDiff",
+                        "motionFilter",
+                        "motionThreshold",
+                        "priority",
+                        "priorityHdr",
+                        "roiWeight",
+                        "targetFilter"
+                    ],
+                    "additionalProperties": false
+                },
+                "Aehdr": {
+                    "type": "object",
+                    "properties": {
+                        "enable": {
+                            "type": "boolean"
+                        },
+                        "motionThreshold": {},
+                        "roiWeight": {},
+                        "motionFilter": {},
+                        "maxSensorAgain": {},
+                        "maxSensorDgain": {},
+                        "maxIspDgain": {}
+                    },
+                    "required": [
+                        "enable"
+                    ],
+                    "additionalProperties": false
+                },
+                "Aev2": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "motionThreshold": {
+                            "type": "number"
+                        },
+                        "roiWeight": {
+                            "type": "number"
+                        },
+                        "motionFilter": {
+                            "type": "number"
+                        },
+                        "maxSensorAgain": {
+                            "type": "number"
+                        },
+                        "maxSensorDgain": {
+                            "type": "number"
+                        },
+                        "maxIspDgain": {
+                            "type": "number"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "HDRAdaptiveAE": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable HDR adaptive Auto exposure. Cannot be modified in runtime."
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "motionThreshold": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "motion threshold"
+                        },
+                        "roiWeight": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Roi weight"
+                        },
+                        "darkImagePercentage": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 100.0,
+                            "description": "Lower % threshold below which the image is considered dark for SetPoint adjustment"
+                        },
+                        "brightImagePercentage": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 100.0,
+                            "description": "Upper % threshold above which the image is considered bright for SetPoint adjustment"
+                        },
+                        "motionFilter": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Motion filter"
+                        },
+                        "targetFilter": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Target filter"
+                        },
+                        "minAbsLockDiff": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 255.0,
+                            "description": "Locking threshold for AE. Minimal abs diff between current and previous exposure result."
+                        },
+                        "metaDataEnable": {
+                            "type": "boolean",
+                            "description": "Enable meta data"
+                        },
+                        "maxSensorAgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 65535,
+                            "description": "Maximal sensor analogue gain (scalar) . Actual limit depends on sensor"
+                        },
+                        "maxSensorDgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 65535,
+                            "description": "Maximal sensor digital gain (scalar) . Actual limit depends on sensor"
+                        },
+                        "maxIspDgain": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 256,
+                            "description": "Maximal ISP digital gain (scalar) "
+                        },
+                        "hcg": {
+                            "type": "boolean",
+                            "description": "Dual Conversion Gain: set true for HCG (High Conversion Gain)  mode, false for LCG (Low Conversion Gain)  mode"
+                        },
+                        "flickerPeriod": {
+                            "type": "number",
+                            "enum": [
+                                0.0,
+                                0.01,
+                                0.005
+                            ],
+                            "description": "Andi Banding period"
+                        },
+                        "antiFlickerAfps": {},
+                        "priority": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Shutter range [Tmin, Tmax] in microseconds"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Gain range [Gmin, Gmax] as scalar multiplier"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Iris range [Imin, Imax] as fnum values"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Priority order array like ['shutter', 'gain', 'iris']"
+                                    }
+                                ],
+                                "minItems": 4,
+                                "maxItems": 4
+                            },
+                            "description": "Priority routing table for auto exposure"
+                        },
+                        "priorityHdr": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": [
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Shutter range [Tmin, Tmax] in microseconds"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Gain range [Gmin, Gmax] as scalar multiplier"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "number"
+                                        },
+                                        "minItems": 2,
+                                        "maxItems": 2,
+                                        "description": "Iris range [Imin, Imax] as fnum values"
+                                    },
+                                    {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Priority order array like ['shutter', 'gain', 'iris']"
+                                    }
+                                ],
+                                "minItems": 4,
+                                "maxItems": 4
+                            },
+                            "description": "Priority routing table for auto exposure in HDR mode. The exposure values represent the short exposure"
+                        },
+                        "delay": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Auto-Exposure delay in #frames after changing shutter, gain, iris, respectively"
+                        },
+                        "lowlight": {
+                            "type": "object",
+                            "properties": {
+                                "hdr_repress": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0.0,
+                                        "maximum": 1.0
+                                    },
+                                    "description": "hdr repress table"
+                                },
+                                "hdr_gain": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                    },
+                                    "description": "Gain levels for hdr repress table"
+                                }
+                            },
+                            "required": [
+                                "hdr_gain",
+                                "hdr_repress"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "brightImagePercentage",
+                        "darkImagePercentage",
+                        "delay",
+                        "enable",
+                        "flickerPeriod",
+                        "hcg",
+                        "maxIspDgain",
+                        "maxSensorAgain",
+                        "maxSensorDgain",
+                        "metaDataEnable",
+                        "minAbsLockDiff",
+                        "motionFilter",
+                        "motionThreshold",
+                        "priority",
+                        "priorityHdr",
+                        "roiWeight",
+                        "targetFilter"
+                    ],
+                    "additionalProperties": false
+                },
+                "Afv1": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto Auto focus v1. Cannot be modified in runtime"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "stableThreshold": {
+                            "type": "number",
+                            "description": "Stable focus threshold"
+                        },
+                        "stableTolerance": {
+                            "type": "number",
+                            "description": "Stable Threshold Tolerance"
+                        },
+                        "pdConfThreshold": {
+                            "type": "integer",
+                            "description": "Pd threshold, relevant only with PD"
+                        },
+                        "pdMseTolerance": {
+                            "type": "number",
+                            "description": "PD MSE tolerance, relevant only with PD"
+                        },
+                        "maxFocal": {
+                            "type": "number"
+                        },
+                        "minFocal": {
+                            "type": "number"
+                        },
+                        "step": {
+                            "type": "integer",
+                            "description": "Focus steop"
+                        }
+                    },
+                    "required": [
+                        "enable",
+                        "maxFocal",
+                        "minFocal",
+                        "pdConfThreshold",
+                        "pdMseTolerance",
+                        "stableThreshold",
+                        "stableTolerance",
+                        "step"
+                    ],
+                    "additionalProperties": false
+                },
+                "A2dnrv5": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of 2dnr. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable 2dnr. Equivalent to strength=0"
+                        },
+                        "strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 127
+                            },
+                            "description": "Denoise strength"
+                        },
+                        "blend_static": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 127
+                            },
+                            "description": "Static blending parameter "
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for wide dynamic range"
+                        },
+                        "blend_motion": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 127
+                            },
+                            "description": "Motion blending parameter "
+                        },
+                        "sigma": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.01,
+                                "maximum": 12.0
+                            },
+                            "description": "Denoise sigma (STD) "
+                        }
+                    },
+                    "required": [
+                        "blend_motion",
+                        "blend_static",
+                        "disable",
+                        "enable",
+                        "gains",
+                        "sigma",
+                        "strength"
+                    ],
+                    "additionalProperties": false
+                },
+                "A3dnrv1": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of 3dnr. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable wide dynamic range. Equivalent to strength=0"
+                        },
+                        "delta": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1024
+                            },
+                            "description": "Denoise delta "
+                        },
+                        "motion_inv": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100000
+                            },
+                            "description": "Inverted motion factor"
+                        },
+                        "strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 128
+                            },
+                            "description": "Denoise strength"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for wide dynamic range"
+                        }
+                    },
+                    "required": [
+                        "delta",
+                        "disable",
+                        "enable",
+                        "gains",
+                        "motion_inv",
+                        "strength"
+                    ],
+                    "additionalProperties": false
+                },
+                "A3dnrv3": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "autonoiseLevel": {
+                            "type": "boolean"
+                        },
+                        "tnr_en": {
+                            "type": "boolean"
+                        },
+                        "nlm_en": {
+                            "type": "boolean"
+                        },
+                        "damp": {
+                            "type": "number"
+                        },
+                        "kfactor": {
+                            "type": "number"
+                        },
+                        "noisemodel_b": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "luma_pixel_val_shift": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "range_h": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "preweight": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "nl_update_factor": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "pregamma_en": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "nlf_lower": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "filter_len2": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "motion_dilate_en": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "sadweight": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "luma_pixel_slop": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "luma_pixel_slop_min": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "motion_erode_en": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "noise_thresh_factor": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "filter_len": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "luma_pixel_slop_shift": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "auto_strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "range_v": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "moving_pixel_thresh": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "thr_motion_slope": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "nlf_upper": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "noisemodel_a": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "luma_comp_en": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "dialte_h": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "ABls": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable Auto update of black level subtraction. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "bls_fe": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "bls_be": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for black level subtraction"
+                        },
+                        "bls": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 4095
+                                }
+                            },
+                            "description": "Black level subtraction per channel"
+                        }
+                    },
+                    "required": [
+                        "bls",
+                        "enable",
+                        "gains"
+                    ],
+                    "additionalProperties": false
+                },
+                "ACproc": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of color processing. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable color processing."
+                        },
+                        "bright": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127
+                            },
+                            "description": "Brightness level"
+                        },
+                        "contrast": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.3,
+                                "maximum": 1.99
+                            },
+                            "description": "Contrast level"
+                        },
+                        "saturation": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 1.99
+                            },
+                            "description": "Saturation level"
+                        },
+                        "chroma_out": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "description": "color output range"
+                        },
+                        "luma_out": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "description": "luma input range"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for for color processing"
+                        },
+                        "hue": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": -0.9,
+                                "maximum": 0.9
+                            },
+                            "description": "hue level"
+                        },
+                        "luma_in": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "description": "luma input range"
+                        }
+                    },
+                    "required": [
+                        "bright",
+                        "chroma_out",
+                        "contrast",
+                        "disable",
+                        "enable",
+                        "gains",
+                        "hue",
+                        "luma_in",
+                        "luma_out",
+                        "saturation"
+                    ],
+                    "additionalProperties": false
+                },
+                "ACprocPost": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable Auto update of ACprocPost"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable ACprocPost"
+                        },
+                        "auto_luma": {
+                            "type": "boolean",
+                            "description": "Whether to automatically stretch Y channel (true = automatic Y stretch, false = manual) "
+                        },
+                        "histogram_equalization": {
+                            "type": "boolean",
+                            "description": "Whether to apply histogram equalization on Y channel"
+                        },
+                        "denoise_method": {
+                            "type": "string",
+                            "description": "The denoise filter family to use"
+                        },
+                        "manual_contrast": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.3,
+                                "maximum": 1.999
+                            },
+                            "description": "Manual contrast (Y channel)  stretching factor (1=no change, 2=double contrast) "
+                        },
+                        "saturation": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 2.0
+                            },
+                            "description": "Saturation (U&V channels)  stretching factor"
+                        },
+                        "auto_target_low": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Auto luma stretches Y percentiles to fit between the low and high target bit numbers. This is the low target"
+                        },
+                        "bilateral_sigma": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Bilateral filter sigma in the color space. Higher values mean that farther colors within the pixel neighborhood will be mixed together, resulting in larger areas of similar color."
+                        },
+                        "sharpness_level": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 3
+                            },
+                            "description": "The spatial extent of the sharpness filter. Higher values result in finer texture being sharpened"
+                        },
+                        "histogram_equalization_clip_threshold": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 20.0
+                            },
+                            "description": "The threshold for clipping in the histogram equalization algorithm."
+                        },
+                        "blur": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4
+                            },
+                            "description": "Blur level of image (higher value means more blurred) "
+                        },
+                        "histogram_equalization_alpha": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 0.999
+                            },
+                            "description": "The coefficience between the previous LUT value (last frame)  and the new calculated LUT value (this frame) "
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels"
+                        },
+                        "sharpness_threshold": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 128
+                            },
+                            "description": "The threshold for edge detection for the sharpness filter. Lower values mean more texture but also more noise"
+                        },
+                        "manual_brightness": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": -128,
+                                "maximum": 127
+                            },
+                            "description": "Brightness (Y channel)  addition (0=no change, positive=brighter image) "
+                        },
+                        "auto_percentile_high": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.001,
+                                "maximum": 99.999
+                            },
+                            "description": "Auto luma stretches Y to fit values between the low and high percentile of Y value. This is the high percentile."
+                        },
+                        "auto_percentile_low": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.001,
+                                "maximum": 99.999
+                            },
+                            "description": "Auto luma stretches Y to fit values between the low and high percentile of Y value. This is the low percentile."
+                        },
+                        "sharpness_amount": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.001,
+                                "maximum": 3.999
+                            },
+                            "description": "The strength of edge enhancement. Higher values mean stronger sharpening"
+                        },
+                        "auto_low_pass_filter_alpha": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 1.0
+                            },
+                            "description": "Auto luma applies low-pass filter on calculated brightness and contrast values from current and previous frames and biases the previous values. This is the bias"
+                        },
+                        "auto_target_high": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Auto luma stretches Y percentiles to fit between the low and high target bit numbers. This is the high target"
+                        }
+                    },
+                    "required": [
+                        "auto_low_pass_filter_alpha",
+                        "auto_luma",
+                        "auto_percentile_high",
+                        "auto_percentile_low",
+                        "auto_target_high",
+                        "auto_target_low",
+                        "bilateral_sigma",
+                        "blur",
+                        "denoise_method",
+                        "disable",
+                        "enable",
+                        "gains",
+                        "histogram_equalization",
+                        "histogram_equalization_alpha",
+                        "histogram_equalization_clip_threshold",
+                        "manual_brightness",
+                        "manual_contrast",
+                        "saturation",
+                        "sharpness_amount",
+                        "sharpness_level",
+                        "sharpness_threshold"
+                    ],
+                    "additionalProperties": false
+                },
+                "ADgain": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "dgain": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "ADmscv2": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable Auto update of dmsc. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable dmsc module"
+                        },
+                        "dmsc_denoise_strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 32
+                            },
+                            "description": "Denoise strength in demosaic"
+                        },
+                        "dmsc_sharpen_t4_shift": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 11
+                            },
+                            "description": "Sharpening threshold 4 shift"
+                        },
+                        "dmsc_sharpen_factor_black": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 511
+                            },
+                            "description": "Sharpening factor for black"
+                        },
+                        "dmsc_sharpen_size": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 16
+                            },
+                            "description": "Sharpening size"
+                        },
+                        "dmsc_depurple_cbcr_mode": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 3
+                            },
+                            "description": "Depurple cbcr mode"
+                        },
+                        "dmsc_sharpen_factor_white": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 511
+                            },
+                            "description": "Sharpening factor for white"
+                        },
+                        "dmsc_depurple_sat_shrink": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 8
+                            },
+                            "description": "Saturation shrink for depurple"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for ddmsc"
+                        },
+                        "dmsc_sharpen_enable": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1
+                            },
+                            "description": "Sharpening control per gain level"
+                        },
+                        "dmsc_depurple_thr": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Depurple threshold"
+                        },
+                        "dmsc_sharpen_r1": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Sharpening r1"
+                        },
+                        "dmsc_sharpen_clip_white": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2047
+                            },
+                            "description": "Sharpening clipping for white"
+                        },
+                        "dmsc_sharpen_t1": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2047
+                            },
+                            "description": "Sharpening threshold 1"
+                        },
+                        "dmsc_depurple_enable": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1
+                            },
+                            "description": "Depurple control per gain level"
+                        },
+                        "dmsc_sharpen_r2": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Sharpening r3"
+                        },
+                        "dmsc_sharpen_r3": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "description": "Sharpening r3"
+                        },
+                        "dmsc_sharpen_t3": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2047
+                            },
+                            "description": "Sharpening threshold 3"
+                        },
+                        "dmsc_sharpen_t2_shift": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 11
+                            },
+                            "description": "Sharpening threshold 2 shift"
+                        },
+                        "dmsc_sharpen_clip_black": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2047
+                            },
+                            "description": "Sharpening clipping for black"
+                        }
+                    },
+                    "required": [
+                        "disable",
+                        "dmsc_denoise_strength",
+                        "dmsc_depurple_cbcr_mode",
+                        "dmsc_depurple_enable",
+                        "dmsc_depurple_sat_shrink",
+                        "dmsc_depurple_thr",
+                        "dmsc_sharpen_clip_black",
+                        "dmsc_sharpen_clip_white",
+                        "dmsc_sharpen_enable",
+                        "dmsc_sharpen_factor_black",
+                        "dmsc_sharpen_factor_white",
+                        "dmsc_sharpen_r1",
+                        "dmsc_sharpen_r2",
+                        "dmsc_sharpen_r3",
+                        "dmsc_sharpen_size",
+                        "dmsc_sharpen_t1",
+                        "dmsc_sharpen_t2_shift",
+                        "dmsc_sharpen_t3",
+                        "dmsc_sharpen_t4_shift",
+                        "enable",
+                        "gains"
+                    ],
+                    "additionalProperties": false
+                },
+                "ADpf": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable Auto update of dpf. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable dpf"
+                        },
+                        "min": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 128.0
+                            },
+                            "description": "Filter bound minimum"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for auto denoise prefilter"
+                        },
+                        "gradient": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 127.0
+                            },
+                            "description": "Denoise strength"
+                        },
+                        "sigma_rb": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 255
+                            },
+                            "description": "Red and blue channels sigma"
+                        },
+                        "sigma_g": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 255
+                            },
+                            "description": "Green channel sigma"
+                        },
+                        "noise_curve": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 4096
+                                }
+                            },
+                            "description": "Denoising curve (low pass filter) "
+                        },
+                        "offset": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": -128.0,
+                                "maximum": 128.0
+                            },
+                            "description": "Filter offset"
+                        },
+                        "div": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 64.0
+                            },
+                            "description": "Division factor"
+                        }
+                    },
+                    "required": [
+                        "disable",
+                        "div",
+                        "enable",
+                        "gains",
+                        "gradient",
+                        "min",
+                        "noise_curve",
+                        "offset",
+                        "sigma_g",
+                        "sigma_rb"
+                    ],
+                    "additionalProperties": false
+                },
+                "Aeev1": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of edge enhancement. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable edge enhancment."
+                        },
+                        "ca_mode": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2,
+                            "description": "Color adjustment mode"
+                        },
+                        "ee_uv_gain": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain for chroma component of the edge"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain levels for for edge enhancment"
+                        },
+                        "ee_src_strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Edge enhancement source strength"
+                        },
+                        "ca_curve": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1024
+                                }
+                            },
+                            "description": "ca_curve per gain"
+                        },
+                        "ee_y_up_gain": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain for bright parts of the edge"
+                        },
+                        "ca_enable": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Enable ca curve per gain"
+                        },
+                        "ee_edge_gain": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain for the edge"
+                        },
+                        "dci_curve": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1024
+                                }
+                            },
+                            "description": "contrast curve per gain"
+                        },
+                        "ee_y_down_gain": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Gain for dark parts of the edge"
+                        },
+                        "ee_strength": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Edge enhancement strength"
+                        },
+                        "dci_enable": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Enable contrast curve per gain"
+                        }
+                    },
+                    "required": [
+                        "ca_curve",
+                        "ca_enable",
+                        "ca_mode",
+                        "dci_curve",
+                        "dci_enable",
+                        "disable",
+                        "ee_edge_gain",
+                        "ee_src_strength",
+                        "ee_strength",
+                        "ee_uv_gain",
+                        "ee_y_down_gain",
+                        "ee_y_up_gain",
+                        "enable",
+                        "gains"
+                    ],
+                    "additionalProperties": false
+                },
+                "AGamma64": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of gamma curve. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable gamma curve."
+                        },
+                        "curve": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 1023
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 1023
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "gamma curve per gain level and dynamic range"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "(Obsolete - prefer using exposures)  Gain levels for for gamma adjustment"
+                        },
+                        "exposures": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 65535.0
+                            },
+                            "description": "Exposure (gain * integration_time)  levels for wide dynamic range"
+                        }
+                    },
+                    "required": [
+                        "curve",
+                        "disable",
+                        "enable"
+                    ],
+                    "oneOf": [
+                        {
+                            "properties": {
+                                "gains": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                    },
+                                    "description": "(Obsolete - prefer using exposures)  Gain levels for for gamma adjustment"
+                                }
+                            },
+                            "required": [
+                                "gains"
+                            ]
+                        },
+                        {
+                            "properties": {
+                                "exposures": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0.0,
+                                        "maximum": 65535.0
+                                    },
+                                    "description": "Exposure (gain * integration_time)  levels for wide dynamic range"
+                                }
+                            },
+                            "required": [
+                                "exposures"
+                            ]
+                        }
+                    ],
+                    "additionalProperties": false
+                },
+                "ALsc": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable Auto update of lens shading correction"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable Lsc"
+                        }
+                    },
+                    "required": [
+                        "disable",
+                        "enable"
+                    ],
+                    "additionalProperties": false
+                },
+                "AWdrv4": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto update of of wide dynamic range. When false, other parameters are ignored"
+                        },
+                        "disable": {
+                            "type": "boolean",
+                            "description": "Disable wide dynamic range. "
+                        },
+                        "contrast": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": -1023,
+                                        "maximum": 1023
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": -1023,
+                                            "maximum": 1023
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "contrast level"
+                        },
+                        "strength": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 128
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 128
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "wdr strength"
+                        },
+                        "flat_thr": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 20
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 20
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "Threshold for areas considered flat (no texture) "
+                        },
+                        "flat_strength": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 19
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 19
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "strength of flat areas"
+                        },
+                        "low_strength": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 255
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 255
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "wdr strength for dark parts "
+                        },
+                        "global_strength": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 128
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 128
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "wdr global strength"
+                        },
+                        "high_strength": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 128
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 128
+                                        }
+                                    }
+                                }
+                            ],
+                            "description": "wdr strength for bright parts"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "(Obsolete - prefer using exposures)  Gain levels for wide dynamic range"
+                        },
+                        "exposures": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.0,
+                                "maximum": 65535.0
+                            },
+                            "description": "Exposure (gain * integration_time)  levels for wide dynamic range"
+                        }
+                    },
+                    "required": [
+                        "contrast",
+                        "disable",
+                        "enable",
+                        "flat_strength",
+                        "flat_thr",
+                        "global_strength",
+                        "high_strength",
+                        "low_strength",
+                        "strength"
+                    ],
+                    "oneOf": [
+                        {
+                            "properties": {
+                                "gains": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                    },
+                                    "description": "(Obsolete - prefer using exposures)  Gain levels for wide dynamic range"
+                                }
+                            },
+                            "required": [
+                                "gains"
+                            ]
+                        },
+                        {
+                            "properties": {
+                                "exposures": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0.0,
+                                        "maximum": 65535.0
+                                    },
+                                    "description": "Exposure (gain * integration_time)  levels for wide dynamic range"
+                                }
+                            },
+                            "required": [
+                                "exposures"
+                            ]
+                        }
+                    ],
+                    "additionalProperties": false
+                },
+                "DciHist": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "gaussMeanPos": {
+                            "type": "number"
+                        },
+                        "gaussSigmaPos": {
+                            "type": "number"
+                        },
+                        "gaussAmpPos": {
+                            "type": "number"
+                        },
+                        "gaussMeanNeg": {
+                            "type": "number"
+                        },
+                        "gaussSigmaNeg": {
+                            "type": "number"
+                        },
+                        "gaussAmpNeg": {
+                            "type": "number"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "Awbv2": {
+                    "type": "object",
+                    "properties": {
+                        "forcecreate": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean",
+                            "description": "Enable auto white balance v2. Cannot be modified in runtime"
+                        },
+                        "disable": {
+                            "type": "boolean"
+                        },
+                        "avg": {
+                            "type": "number",
+                            "minimum": 0.0,
+                            "maximum": 1.0,
+                            "description": "Gray world weight"
+                        },
+                        "metaDataWbEnable": {
+                            "type": "boolean"
+                        },
+                        "metaDataLscEnable": {
+                            "type": "boolean"
+                        },
+                        "indoor": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1
+                            },
+                            "description": "Lookup table of light types indoor state"
+                        },
+                        "outdoor": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1
+                            },
+                            "description": "Lookup table of light types outdoor state"
+                        },
+                        "transition": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1
+                            },
+                            "description": "Lookup table of light types transition state"
+                        },
+                        "colorTemperature": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 65535
+                            },
+                            "description": "Color temperature of each illumination profile"
+                        },
+                        "gains": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            },
+                            "minItems": 1,
+                            "description": "Gain levels for CCM desaturation"
+                        },
+                        "desaturationMode": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2,
+                            "description": "Desaturation mode: 0 - disable, 1 - apply desaturation to the 3x3 matrix, 2 - apply desaturation to the entire CCM transform including matrix and offsets"
+                        },
+                        "ccmSaturations": {
+                            "type": "array",
+                            "items": {
+                                "type": "array",
+                                "items": {
+                                    "type": "number",
+                                    "minimum": 0.0,
+                                    "maximum": 1.0
+                                }
+                            },
+                            "description": "Saturation matrix where rows = number of entries in illuorder, columns = number of entries in gains"
+                        },
+                        "illuorder": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "avg",
+                        "colorTemperature",
+                        "enable",
+                        "indoor",
+                        "outdoor",
+                        "transition"
+                    ],
+                    "additionalProperties": false
+                },
+                "Reloadmode": {
+                    "type": "object",
+                    "properties": {
+                        "mode": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "mode"
+                    ],
+                    "additionalProperties": false
+                },
+                "IspController": {
+                    "type": "object",
+                    "properties": {
+                        "suspend": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "SensorController": {
+                    "type": "object",
+                    "properties": {
+                        "suspend": {
+                            "type": "boolean"
+                        },
+                        "enable": {
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "AutoHdr": {
+                    "type": "object",
+                    "properties": {
+                        "enable": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": [
+                        "enable"
+                    ],
+                    "additionalProperties": false
+                },
+                "Aev1": {
+                    "type": "object",
+                    "properties": {
+                        "enable": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": [
+                        "enable"
+                    ],
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "required": [
+        "version",
+        "metadata",
+        "grayscale",
+        "denoise",
+        "hdr",
+        "dewarp",
+        "automatic_algorithms"
+    ],
+    "additionalProperties": true,
+    "$id": "iq_settings_schema"
+}

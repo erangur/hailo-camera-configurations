@@ -1,0 +1,8 @@
+source_version: "1.1.1"
+target_version: "2.0.0"
+description: "add buffer_pool_size as require param"
+rules:
+  - operation: set_required_default
+    path: "$.motion_detection"
+    field_name: "buffer_pool_size"
+    default_value: 8

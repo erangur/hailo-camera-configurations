@@ -1,0 +1,10 @@
+source_version: "1.0.0"
+target_version: "1.1.0"
+description: "Add optional sensor_id field to input_video"
+
+rules:
+- operation: add_field
+  path: "$.input_video"
+  field_name: "sensor_id"
+  value: "SENSOR_0"
+

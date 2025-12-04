@@ -1,0 +1,18 @@
+source_version: "1.1.0"
+target_version: "1.1.1"
+description: "RETROFIT FIX: Corrects ccmSaturations field size, which must dynamically match illuorder and gains field dimensions."
+
+rules:
+- operation: set_dynamic_array
+  # Target field to be updated
+  path: "$.automatic_algorithms.Awbv2.ccmSaturations"
+  
+  # Field whose content defines the ROWS count (split by comma)
+  rows_from_field: "$.automatic_algorithms.Awbv2.illuorder"
+  
+  # Field whose length defines the COLUMNS count
+  cols_from_field: "$.automatic_algorithms.Awbv2.gains"
+  
+  # Default value for each cell (optional, defaults to 1.0)
+  value: 1.0
+

@@ -1,0 +1,20 @@
+source_version: "1.0.0"
+target_version: "1.1.0"
+description: "Add optional gains, saturation, and desaturationMode fields to Awbv2 node in automatic_algorithms"
+
+rules:
+- operation: add_field
+  path: "$.automatic_algorithms.Awbv2"
+  field_name: "gains"
+  value: [1]
+
+- operation: add_field
+  path: "$.automatic_algorithms.Awbv2"
+  field_name: "desaturationMode"
+  value: 0
+
+- operation: add_field
+  path: "$.automatic_algorithms.Awbv2"
+  field_name: "ccmSaturations"
+  value: [[1.0]]
+

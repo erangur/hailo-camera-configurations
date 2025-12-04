@@ -1,0 +1,11 @@
+source_version: "1.1.0"
+target_version: "1.1.1"
+description: "Reset motion_detection ROI x/y to 0"
+rules:
+  - operation: set_value
+    path: "$.motion_detection.roi.x"
+    value: 0
+
+  - operation: set_value
+    path: "$.motion_detection.roi.y"
+    value: 0
