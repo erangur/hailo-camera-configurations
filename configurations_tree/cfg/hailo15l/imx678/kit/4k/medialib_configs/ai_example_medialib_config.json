@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "d67b4cf5e33fcd559f3191dec6916ccf867e407ab0b09625f93b3feac2602d13",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.623062+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/kit/4k/profiles/daylight/ai_example_daylight/ai_example_daylight_profile.json",
+      "name": "Daylight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/kit/4k/profiles/HDR/ai_example_HDR/ai_example_HDR_profile.json",
+      "name": "High_Dynamic_Range"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/kit/4k/profiles/IR/ai_example_IR/ai_example_IR_profile.json",
+      "name": "Infrared"
+    }
+  ]
+}

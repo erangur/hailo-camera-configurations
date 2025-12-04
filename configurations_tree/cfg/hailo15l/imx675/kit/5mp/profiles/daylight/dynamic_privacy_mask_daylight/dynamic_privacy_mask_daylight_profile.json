@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "ee0faf85db2bad3170566b093f3a925932b983b785f06f1dae06eacc277b35cc",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:23.049147+00:00"
+  },
+  "application_settings": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/application_settings.json",
+  "encoded_output_streams": [
+    {
+      "encoding": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/encoder_sink0.json",
+      "masking": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/masking_sink0.json",
+      "osd": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/osd_sink0.json",
+      "stream_id": "sink0"
+    }
+  ],
+  "iq_settings": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/iq_settings.json",
+  "sensor_config": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/sensor_config.json",
+  "stabilizer_settings": "/etc/imaging/cfg/hailo15l/imx675/kit/5mp/profiles/daylight/dynamic_privacy_mask_daylight/stabilizer_settings.json"
+}

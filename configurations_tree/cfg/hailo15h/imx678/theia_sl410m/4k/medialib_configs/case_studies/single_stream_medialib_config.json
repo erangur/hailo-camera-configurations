@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "3f5370b9c4cb820e7724b442417b24738c336efdf52f647569087cb10a3c7f47",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.658806+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/daylight/single_stream_daylight/single_stream_daylight_profile.json",
+      "name": "Daylight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/lowlight/single_stream_lowlight_bayer/single_stream_lowlight_bayer_profile.json",
+      "name": "Lowlight_Bayer"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/HDR/single_stream_HDR/single_stream_HDR_profile.json",
+      "name": "High_Dynamic_Range"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/lowlight/single_stream_lowlight/single_stream_lowlight_profile.json",
+      "name": "Lowlight"
+    }
+  ]
+}

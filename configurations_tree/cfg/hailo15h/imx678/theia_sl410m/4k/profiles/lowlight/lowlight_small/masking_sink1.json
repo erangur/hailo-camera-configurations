@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "8f0d58864490c68454114bfdbd54b1a875d434de18a91fc7cb5c6af7a28a9e7a",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.387713+00:00"
+  },
+  "masking": {
+    "color_value": [0,0,0],
+    "mask_type": "COLOR",
+    "pixelization_size": 60
+  }
+}

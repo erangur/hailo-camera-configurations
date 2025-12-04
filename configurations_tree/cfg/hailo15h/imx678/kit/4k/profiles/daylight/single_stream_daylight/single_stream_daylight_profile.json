@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "a89702a6befddecef9b5aba91b5186af369211999e64ef9ed1646835741fceef",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.922387+00:00"
+  },
+  "application_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/application_settings.json",
+  "encoded_output_streams": [
+    {
+      "encoding": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/encoder_sink0.json",
+      "masking": "",
+      "osd": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/osd_sink0.json",
+      "stream_id": "sink0"
+    }
+  ],
+  "iq_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/iq_settings.json",
+  "sensor_config": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/sensor_config.json",
+  "stabilizer_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/stabilizer_settings.json"
+}

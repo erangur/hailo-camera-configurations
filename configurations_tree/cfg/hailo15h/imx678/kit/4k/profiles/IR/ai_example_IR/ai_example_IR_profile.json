@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "c322e762ff806878a590021bdb4445edc05bc9e4445b2c633248c579859e5da9",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.815901+00:00"
+  },
+  "application_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/application_settings.json",
+  "encoded_output_streams": [
+    {
+      "encoding": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/encoder_sink0.json",
+      "masking": "",
+      "osd": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/osd_sink0.json",
+      "stream_id": "sink0"
+    },
+    {
+      "encoding": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/encoder_sink1.json",
+      "masking": "",
+      "osd": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/osd_sink1.json",
+      "stream_id": "sink1"
+    }
+  ],
+  "iq_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/iq_settings.json",
+  "sensor_config": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/sensor_config.json",
+  "stabilizer_settings": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/IR/ai_example_IR/stabilizer_settings.json"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "0e82d8ba72fc2f3c72c04985a48e2d3ee92f5a7503dc2030e9e6b54e25e4ce8d",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.041920+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/dual_sensor_single_stream_sensor_1_daylight/dual_sensor_single_stream_sensor_1_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}

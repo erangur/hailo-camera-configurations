@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "f54a043e2dd7083bb16295ded9a090985ad60880dfb26ce5fdfa804c0981b2e9",
+    "description": "",
+    "generation_timestamp": "2025-11-25T11:36:55.937493+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx715/kit/4k/profiles/daylight/ai_example_daylight/ai_example_daylight_profile.json",
+      "name": "Daylight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx715/kit/4k/profiles/HDR/ai_example_HDR/ai_example_HDR_profile.json",
+      "name": "High_Dynamic_Range"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx715/kit/4k/profiles/IR/ai_example_IR/ai_example_IR_profile.json",
+      "name": "Infrared"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx715/kit/4k/profiles/lowlight/ai_example_lowlight/ai_example_lowlight_profile.json",
+      "name": "Lowlight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx715/kit/4k/profiles/lowlight/ai_example_lowlight_bayer/ai_example_lowlight_bayer_profile.json",
+      "name": "Lowlight_Bayer"
+    }
+  ]
+}

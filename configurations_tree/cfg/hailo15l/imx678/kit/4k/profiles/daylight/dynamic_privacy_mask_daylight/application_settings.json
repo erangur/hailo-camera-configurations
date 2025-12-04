@@ -1,0 +1,95 @@
+{
+  "version": "2.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "0b3e13567d85a285e03216ac96fe0165848a8a919515f2d533c5950b82117275",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.599350+00:00"
+  },
+  "application_analytics": {
+    "instance_segmentation": [
+      {
+        "analytics_data_id": "yolo_segmentation",
+        "height": 480,
+        "labels": [
+          {
+            "id": 0,
+            "label": "person"
+          }
+        ],
+        "max_entries": 5,
+        "original_height_ratio": 3,
+        "original_width_ratio": 4,
+        "scaling_mode": "STRETCH",
+        "width": 640
+      }
+    ]
+  },
+  "application_input_streams": {
+    "format": "IMAGE_FORMAT_NV12",
+    "method": "INTERPOLATION_TYPE_BILINEAR",
+    "resolutions": [
+      {
+        "framerate": 30,
+        "height": 2160,
+        "pool_max_buffers": 20,
+        "stream_id": "sink0",
+        "width": 3840
+      },
+      {
+        "framerate": 15,
+        "height": 480,
+        "pool_max_buffers": 20,
+        "stream_id": "sink1",
+        "width": 640
+      }
+    ]
+  },
+  "digital_zoom": {
+    "enabled": false,
+    "magnification": 1.0,
+    "mode": "DIGITAL_ZOOM_MODE_ROI",
+    "roi": {
+      "height": 1800,
+      "width": 2800,
+      "x": 200,
+      "y": 200
+    }
+  },
+  "flip": {
+    "direction": "FLIP_DIRECTION_HORIZONTAL",
+    "enabled": false
+  },
+  "gmv": {
+    "frequency": 0.0,
+    "source": "isp"
+  },
+  "hailort": {
+    "device-id": "device0"
+  },
+  "motion_detection": {
+    "buffer_pool_size": 8,
+    "enabled": false,
+    "resolution": {
+      "framerate": 30,
+      "height": 480,
+      "width": 640
+    },
+    "roi": {
+      "height": 480,
+      "width": 640,
+      "x": 0,
+      "y": 0
+    },
+    "sensitivity_level": "MEDIUM",
+    "threshold": 0.5
+  },
+  "optical_zoom": {
+    "enabled": true,
+    "magnification": 1.0
+  },
+  "rotation": {
+    "angle": "ROTATION_ANGLE_180",
+    "enabled": false
+  }
+}

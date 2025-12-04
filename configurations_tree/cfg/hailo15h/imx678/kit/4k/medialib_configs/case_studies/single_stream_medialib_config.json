@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "03f5db8ceae7d6c65a2a8de3810272ba4a477c066f5ebee50f25f9608c62aa76",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.042078+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/single_stream_daylight/single_stream_daylight_profile.json",
+      "name": "Daylight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/lowlight/single_stream_lowlight_bayer/single_stream_lowlight_bayer_profile.json",
+      "name": "Lowlight_Bayer"
+    }
+  ]
+}

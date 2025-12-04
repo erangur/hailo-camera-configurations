@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "cdeb6c5b7348631f8616f9c162114406aca4d2200b26b7362e2910032675bd5f",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.042157+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/kit/4k/profiles/daylight/dynamic_privacy_mask_daylight/dynamic_privacy_mask_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}

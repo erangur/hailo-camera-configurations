@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "6af051f030e1f8a3cff439482f339e7b4286ad991e349ed911a2df3ce8b36969",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.623244+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/kit/4k/profiles/daylight/single_stream_daylight/single_stream_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}

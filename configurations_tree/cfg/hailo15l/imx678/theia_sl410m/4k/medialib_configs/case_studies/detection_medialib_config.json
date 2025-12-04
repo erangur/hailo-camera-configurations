@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "d887b76397ba83b85c881c0595609c7ba9c2a87a2d6a4ae750e708bae610e322",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.466603+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/theia_sl410m/4k/profiles/daylight/detection_daylight/detection_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}

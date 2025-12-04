@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "1519491a2434ab771870225abcb77544e7c210d86d4c59c9af9176482effc9b4",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:23.048565+00:00"
+  },
+  "masking": {
+    "color_value": [0,0,0],
+    "dynamic_privacy_mask": {
+      "analytics_data_id": "yolo_segmentation",
+      "dilation_size": 11,
+      "enabled": true,
+      "masked_labels": ["person"]
+    },
+    "mask_type": "PIXELIZATION",
+    "pixelization_size": 60
+  }
+}

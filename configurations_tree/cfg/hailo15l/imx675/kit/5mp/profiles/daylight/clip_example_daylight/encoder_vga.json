@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "f96bbcc6842e310a3a809fd52be1cf11be7bc61e82e0ba9888b7b2ce76621623",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:22.990869+00:00"
+  },
+  "encoding": {
+    "input_stream": {
+      "format": "NV12",
+      "framerate": 30,
+      "height": 480,
+      "max_pool_size": 40,
+      "width": 640
+    },
+    "jpeg_encoder": {
+      "n_threads": 1,
+      "quality": 85
+    }
+  }
+}

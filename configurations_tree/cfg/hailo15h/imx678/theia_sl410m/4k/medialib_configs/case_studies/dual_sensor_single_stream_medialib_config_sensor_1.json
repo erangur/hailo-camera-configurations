@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "0b50e3921dac6a638c645b5e0af71e905a7dd5f31854f8d4bf65ed2327c63617",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.658637+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/daylight/dual_sensor_single_stream_sensor_1_daylight/dual_sensor_single_stream_sensor_1_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}

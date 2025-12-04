@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15l",
+    "content_hash": "2b3cc7298114a670d8c2a14b45308d74dd79d9b1c13e2b7065ad7e9fd7ca10a3",
+    "description": "",
+    "generation_timestamp": "2025-12-02T15:29:11.954861+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/theia_sl410m/4k/profiles/daylight/ai_example_daylight/ai_example_daylight_profile.json",
+      "name": "Daylight"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/theia_sl410m/4k/profiles/HDR/ai_example_HDR/ai_example_HDR_profile.json",
+      "name": "High_Dynamic_Range"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/theia_sl410m/4k/profiles/lowlight/lowlight_bayer/lowlight_bayer_profile.json",
+      "name": "Lowlight_Bayer"
+    },
+    {
+      "config_file": "/etc/imaging/cfg/hailo15l/imx678/theia_sl410m/4k/profiles/IR/ai_example_IR/ai_example_IR_profile.json",
+      "name": "Infrared"
+    }
+  ]
+}

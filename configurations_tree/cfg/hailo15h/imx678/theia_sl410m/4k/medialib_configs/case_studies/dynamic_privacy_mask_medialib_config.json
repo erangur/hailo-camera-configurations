@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "architecture": "hailo15h",
+    "content_hash": "0bbf2335fd7489c4ac2517272c62a960274b01aa9c5f63742654b2c35e11e8d6",
+    "description": "",
+    "generation_timestamp": "2025-11-24T12:15:21.658893+00:00"
+  },
+  "default_profile": "Daylight",
+  "profiles": [
+    {
+      "config_file": "/etc/imaging/cfg/hailo15h/imx678/theia_sl410m/4k/profiles/daylight/dynamic_privacy_mask_daylight/dynamic_privacy_mask_daylight_profile.json",
+      "name": "Daylight"
+    }
+  ]
+}
